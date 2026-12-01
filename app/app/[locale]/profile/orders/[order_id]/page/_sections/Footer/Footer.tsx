@@ -24,8 +24,14 @@ export const Footer = ({
             );
 
     const entries = [
-        { key: tOrder("fields.number"), value: order.id },
-        { key: t("quantity"), value: quantity },
+        { 
+            key: tOrder("fields.number"), 
+            value: order.id 
+        },
+        { 
+            key: t("quantity"), 
+            value: quantity 
+        },
         {
             key: t("preorderPrice"),
             value: `${order.total} €`,
@@ -39,9 +45,9 @@ export const Footer = ({
             <div 
                 className={s.additional_back}
             />
-            {entries.map(({key, value}, idx)=>
+            {entries.map(({key, value})=>
                 <div
-                    key={`order-param-${idx}-${order.id}`}
+                    key={`order-param-${order.id}`}
                     className={s.pair}
                 >
                     <span className={cn(
@@ -64,9 +70,11 @@ export const Footer = ({
             />
             {order.tracking_links && 
                 order.tracking_links.map((track, idx)=> (
-                    <UnderlinedInnerLink
-                        key={`tracking-link-${idx}-${order.id}`}
+                    <Link
+                        key={`tracking-link-${order.id}`}
                         href={track.tracking_url}
+                        className="hover:underline"
+                        target="_blank"
                     >
                         <span className={cn(
                             jersey10.className,
@@ -75,7 +83,7 @@ export const Footer = ({
                             {tOrder("trackingLink", { number: idx + 1 })}
                             <SquareArrowOutUpRight />
                         </span>
-                    </UnderlinedInnerLink>    
+                    </Link>    
                 )
             )}
         </footer>
